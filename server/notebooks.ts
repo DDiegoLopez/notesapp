@@ -1,0 +1,70 @@
+"use server";
+
+import { db } from "@/db";
+import { auth } from "@/lib/auth";
+import { InsertNotebook, notebooks } from "@/schema";
+import { eq } from "drizzle-orm";
+import { headers } from "next/headers";
+
+export async function createNotebook(values: InsertNotebook) {
+  try {
+    await db.insert(notebooks).values(values);
+    return { success: true, message: "Notebook created successfully" };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to create notebook" };
+  }
+}
+
+export const getNotebooks = async () => {
+  try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
+    const userId = session?.user.id;
+    if (!userId) {
+      return { success: false, message: "Unauthorized" };
+    }
+    const notebooksByUser = await db
+      .select()
+      .from(notebooks)
+      .where(eq(notebooks.userId, userId));
+    return { success: true, notebooksByUser };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to get notebooks" };
+  }
+};
+
+export const getNotebookById = async (id: string) => {
+  try {
+    const notebook = await db
+      .select()
+      .from(notebooks)
+      .where(eq(notebooks.id, id));
+    return { success: true, notebook };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to get notebook" };
+  }
+};
+
+export const updateNotebook = async (id: string, values: InsertNotebook) => {
+  try {
+    await db.update(notebooks).set(values).where(eq(notebooks.id, id));
+    return { success: true, message: "Notebook updated successfully" };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to update notebook" };
+  }
+};
+
+export const deleteNotebook = async (id: string) => {
+  try {
+    await db.delete(notebooks).where(eq(notebooks.id, id));
+    return { success: true, message: "Notebook deleted successfully" };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to delete notebook" };
+  }
+};
