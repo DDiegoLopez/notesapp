@@ -104,6 +104,7 @@ export const notes = pgTable("note", {
 });
 
 export type Note = typeof notes.$inferSelect;
+export type InsertNote = typeof notes.$inferInsert;
 
 export const noteRelations = relations(notes, ({ one }) => ({
   notebook: one(notebooks, {
