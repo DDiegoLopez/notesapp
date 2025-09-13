@@ -3,9 +3,11 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
+  BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { SidebarTrigger } from "./ui/sidebar";
 import Logout from "./logout";
+import { Fragment } from "react";
 
 interface PageWrapperProps {
   children: React.ReactNode;
@@ -27,12 +29,15 @@ export default function PageWrapper({
             <SidebarTrigger />
             <Breadcrumb>
               <BreadcrumbList>
-                {breadcrumbs.map((breadcrumb) => (
-                  <BreadcrumbItem key={breadcrumb.href}>
-                    <BreadcrumbLink href={breadcrumb.href}>
-                      {breadcrumb.label}
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
+                {breadcrumbs.map((breadcrumb, index) => (
+                  <Fragment key={breadcrumb.href}>
+                    <BreadcrumbItem>
+                      <BreadcrumbLink href={breadcrumb.href}>
+                        {breadcrumb.label}
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}
+                  </Fragment>
                 ))}
               </BreadcrumbList>
             </Breadcrumb>
