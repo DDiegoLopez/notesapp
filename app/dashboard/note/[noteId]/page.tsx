@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { getNoteById } from "@/server/notes";
 import PageWrapper from "@/components/page-wrapper";
+import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
+import { JSONContent } from "@tiptap/react";
 
 export default async function NotePage({
   params,
@@ -21,6 +23,7 @@ export default async function NotePage({
       ]}
     >
       <h1>{note.title}</h1>
+      <SimpleEditor content={note.content as JSONContent[]} noteId={noteId} />
     </PageWrapper>
   );
 }

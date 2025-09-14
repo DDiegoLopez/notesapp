@@ -46,7 +46,9 @@ export default function PageWrapper({
 
         <Logout />
       </header>
-      <div className="flex flex-1 flex-col gap-4 p-4 pt-0 ">{children}</div>
+      <div className="flex flex-1 flex-col gap-4 p-4 pt-0 min-w-0">
+        {children}
+      </div>
     </div>
   );
 }
