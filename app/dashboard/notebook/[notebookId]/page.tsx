@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import PageWrapper from "@/components/page-wrapper";
 import { getNotebookById } from "@/server/notebooks";
+import NoteCard from "@/components/note-card";
 
 export default async function NotebookPage({
   params,
 }: {
   params: { notebookId: string };
 }) {
-  const { notebookId } = params;
+  const { notebookId } = await params;
 
   const { notebook } = await getNotebookById(notebookId);
 
@@ -24,6 +25,11 @@ export default async function NotebookPage({
       ]}
     >
       <h1>{notebook.name}</h1>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {notebook.notes?.map((note) => (
+          <NoteCard key={note.id} note={note} />
+        ))}
+      </div>
     </PageWrapper>
   );
 }

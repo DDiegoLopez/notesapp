@@ -58,11 +58,11 @@ export default function NotebookCard({ notebook }: NotebookCardProps) {
           <p>{notebook.notes?.length ?? 0} notes</p>
         </CardContent>
         <CardFooter className="flex justify-end gap-2">
-          <Link href={`/dashboard/notebook/${notebook.id}`}>
-            <Button variant="outline">View</Button>
-          </Link>
+          <Button asChild variant="outline">
+            <Link href={`/dashboard/notebook/${notebook.id}`}>View</Link>
+          </Button>
           <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
-            <AlertDialogTrigger>
+            <AlertDialogTrigger asChild>
               <Button variant="destructive" disabled={isLoading}>
                 {isLoading ? (
                   <Loader2 className="size-4 animate-spin" />
