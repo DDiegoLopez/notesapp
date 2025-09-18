@@ -18,6 +18,9 @@ export const getNoteById = async (id: string) => {
   try {
     const note = await db.query.notes.findFirst({
       where: eq(notes.id, id),
+      with: {
+        notebook: true,
+      },
     });
     return { success: true, note };
   } catch (error) {

@@ -9,7 +9,7 @@ export default async function NotePage({
 }: {
   params: { noteId: string };
 }) {
-  const { noteId } = params;
+  const { noteId } = await params;
 
   const { note } = await getNoteById(noteId);
 
@@ -19,6 +19,10 @@ export default async function NotePage({
     <PageWrapper
       breadcrumbs={[
         { label: "Dashboard", href: "/dashboard" },
+        {
+          label: note?.notebook?.name ?? "Notebook",
+          href: `/dashboard/notebook/${note?.notebook?.id}`,
+        },
         { label: note?.title ?? "Note", href: `/dashboard/note/${noteId}` },
       ]}
     >
