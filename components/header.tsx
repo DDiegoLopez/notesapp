@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import React from "react";
 import { cn } from "@/lib/utils";
 import { useScroll } from "motion/react";
+import Image from "next/image";
 
 const menuItems = [
   { name: "Features", href: "#link" },
@@ -39,13 +40,15 @@ export const HeroHeader = () => {
         <div className="mx-auto max-w-5xl px-6 transition-all duration-300">
           <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
             <div className="flex w-full items-center justify-between gap-12 lg:w-auto">
-              <Link
-                href="/"
-                aria-label="home"
-                className="flex items-center space-x-2"
-              >
-                <Logo />
+              <Link href="/" aria-label="home" className="flex items-center ">
+                <Image
+                  src="/notes-app3.png"
+                  alt="logo"
+                  width={30}
+                  height={30}
+                />
               </Link>
+              <h1 className="text-2xl font-bold">Notes App</h1>
 
               <button
                 onClick={() => setMenuState(!menuState)}
