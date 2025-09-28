@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import PwaRegister from "@/components/pwa-register";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,6 +20,18 @@ export const metadata: Metadata = {
   title: "Notes App",
   description:
     "Notes App is a powerful note-taking app that allows you to take notes, create notebooks, and more.",
+  manifest: "/manifest.webmanifest",
+  themeColor: "#111827",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Notes App",
+  },
+  icons: {
+    icon: "/notes-app3.png",
+    apple: "/notes-app3.png",
+    shortcut: "/notes-app3.png",
+  },
 };
 
 export default function RootLayout({
@@ -41,6 +54,7 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
           <Toaster />
+          <PwaRegister />
         </NuqsAdapter>
       </body>
     </html>
